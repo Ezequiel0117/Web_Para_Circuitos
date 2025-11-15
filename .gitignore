@@ -1,0 +1,7 @@
+# Ignorar entorno virtual
+venv/
+# Archivos temporales
+__pycache__/
+*.pyc
+# Modelos entrenados
+best.pt

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinta Transportadora Inteligente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Clasificador de Residuos</h1>
+        <p class="subtitle">Sistema inteligente YOLOv5 + Arduino</p>
+        
+        <div class="video-wrapper">
+            <img src="{{ url_for('video_feed') }}" alt="Video en tiempo real">
+        </div>
+
+        <div class="status-grid">
+            <div class="status-card">
+                <h3>📡 Conexión Arduino</h3>
+                <p>
+                    {% if 'OK' in estado_serial %}
+                        <span class="status-indicator status-ok"></span>Conectado
+                    {% else %}
+                        <span class="status-indicator status-error"></span>Desconectado
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="status-card">
+                <h3>🤖 Modelo IA</h3>
+                <p>
+                    {% if 'Cargado' in estado_ia %}
+                        <span class="status-indicator status-ok"></span>Activo
+                    {% else %}
+                        <span class="status-indicator status-error"></span>Error
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="status-card">
+                <h3>📹 Estado</h3>
+                <p>
+                    <span class="status-indicator status-ok"></span>Procesando
+                </p>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>📋 Tipos de Residuos</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color plastico">P</div>
+                    <span class="legend-text">Plástico</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color vidrio">V</div>
+                    <span class="legend-text">Vidrio</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color carton">C</div>
+                    <span class="legend-text">Cartón/Papel</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
